@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Antima ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow:hidden;
+  text-align:center;
+}
+
+/* card animation */
+.container{
+  background:white;
+  padding:35px;
+  border-radius:25px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+  animation:zoomIn 1.2s ease;
+}
+
+@keyframes zoomIn{
+  from{opacity:0;transform:scale(0.6);}
+  to{opacity:1;transform:scale(1);}
+}
+
+/* typing effect */
+.typing{
+  font-size:26px;
+  color:#ff4d88;
+  border-right:3px solid #ff4d88;
+  white-space:nowrap;
+  overflow:hidden;
+  width:0;
+  animation:typing 3s steps(30,end) forwards,blink .7s infinite;
+}
+
+@keyframes typing{ to{width:100%;} }
+@keyframes blink{ 50%{border-color:transparent;} }
+
+/* buttons */
+button{
+  padding:14px 24px;
+  margin:12px;
+  font-size:18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.yes{background:#ff4d88;color:white;}
+.no{background:#ddd;}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  color:#ff4d88;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* final page */
+#page2{
+  display:none;
+  animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Romantic Music -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+  <div class="typing">Antima… do you love me? 🥺❤️</div>
+  <br><br>
+  <button class="yes" onclick="yesClick()">Yes 💕</button>
+  <button class="no" onclick="noClick()">No 🙈</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container" id="page2">
+  <h1>Antima ❤️</h1>
+  <h2>You made my world beautiful 🌍💖</h2>
+  <p>I promise to keep you happy forever 🥰</p>
+</div>
+
+<script>
+let i=0;
+
+const msgs=[
+"Are you sure? 😢",
+"Soch lo Antima... 🙈",
+"Please maan jao na ❤️",
+"Itna bhi bura nahi hoon 😭"
+];
+
+function noClick(){
+  const noBtn=document.querySelector(".no");
+  const yesBtn=document.querySelector(".yes");
+
+  noBtn.textContent=msgs[i];
+  i=(i+1)%msgs.length;
+
+  const size=parseFloat(window.getComputedStyle(yesBtn).fontSize);
+  yesBtn.style.fontSize=(size*1.3)+"px";
+}
+
+function yesClick(){
+  document.getElementById("page1").style.display="none";
+  document.getElementById("page2").style.display="block";
+}
+
+/* floating hearts */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+20)+"px";
+  heart.innerHTML="❤️";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>
